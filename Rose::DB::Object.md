@@ -2,7 +2,7 @@
 
 [Rose::DB::Object](http://search.cpan.org/dist/Rose-DB-Object/) is an extensible, high-performance object-relational mapper (ORM). Its distinguishing characteristics are:
 
-  * A particular focus on [performance](RDBOBenchmarks.md), aiming to be useful in situations where one might otherwise rejected the use of an ORM due to the expected performance overhead.
+  * A particular focus on [[performance|Rose::DB::Object Benchmarks]], aiming to be useful in situations where one might otherwise rejected the use of an ORM due to the expected performance overhead.
   * An extensive collection of bundled column classes, providing uniform access to all those similar-but-different column types in the various supported databases (dates, timestamps, intervals, arrays, sets, booleans, bitfields, big integers, serial/auto-increment columns, etc.) using convenient Perl objects as the interchange format (e.g., [DateTime](http://search.cpan.org/dist/DateTime/), [Bit::Vector](http://search.cpan.org/dist/Bit-Vector/), [Math::BigInt](http://search.cpan.org/dist/Math-BigInt/), etc.)
   * A system for fetching and saving arbitrarily deep trees of related objects without any specific knowledge of SQL join syntax.
   * A desire to avoid all instances of database-specific data formats in end-user code. For example, the abstract query syntax accepts the aforementioned "rich" column value objects as arguments.
