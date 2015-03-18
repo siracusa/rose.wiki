@@ -31,6 +31,6 @@ Rose is a set of Perl modules focused on web application development. The module
 
 ## Miscellaneous
 
-  * [Extending Rose::DB::Object] - a brief overview from the mailing list.
-  * [Generating Schema Graphs]
-  * [Success Stories]
+  * [[Extending Rose::DB::Object]] - a brief overview from the mailing list.
+  * [[Generating Schema Graphs]]
+  * [[Success Stories]]
