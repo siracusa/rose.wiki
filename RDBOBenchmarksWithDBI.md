@@ -1,0 +1,310 @@
+# Rose::DB::Object Benchmarks (with DBI) #
+
+The modules are abbreviated like this:
+
+```
+CDBI - Class::DBI
+CDBS - Class::DBI::Sweet
+DBIC - DBIx::Class
+RDBO - Rose::DB::Object
+DBI  - DBI
+```
+
+See [RDBOBenchmarks](RDBOBenchmarks) for a comparison that does not include DBI.
+
+```
+% ./bench.pl --cmp all --db mysql --iterations 4000 --cpu 10 --skip-intro
+
+##
+## Benchmark against Class::DBI, Class::DBI::Sweet, DBI, DBIx::Class using MySQL
+##
+
+Module             Version
+-----------------  -------
+Class::DBI         3.0.17
+Class::DBI::Sweet  0.11
+DBI                1.623
+DBIx::Class        0.08250
+Rose::DB::Object   0.805
+
+# Simple: insert 1
+        Rate DBIC CDBS CDBI RDBO DBI 
+DBIC  1754/s   -- -10% -14% -77% -88%
+CDBS  1942/s  11%   --  -5% -75% -87%
+CDBI  2051/s  17%   6%   -- -73% -86%
+RDBO  7692/s 338% 296% 275%   -- -48%
+DBI  14815/s 744% 663% 622%  93%   --
+
+# Complex: insert 1
+        Rate DBIC CDBS CDBI RDBO DBI 
+DBIC  1869/s   --  -6% -11% -72% -89%
+CDBS  1990/s   6%   --  -5% -71% -88%
+CDBI  2094/s  12%   5%   -- -69% -87%
+RDBO  6780/s 263% 241% 224%   -- -59%
+DBI  16667/s 792% 737% 696% 146%   --
+
+# Simple: insert 2
+        Rate  DBIC  CDBS  CDBI  RDBO  DBI 
+DBIC   993/s    --  -11%  -18%  -84%  -94%
+CDBS  1111/s   12%    --   -8%  -82%  -93%
+CDBI  1205/s   21%    8%    --  -80%  -92%
+RDBO  6154/s  520%  454%  411%    --  -60%
+DBI  15385/s 1450% 1285% 1177%  150%    --
+
+# Complex: insert 2
+        Rate  DBIC  CDBS  CDBI  RDBO  DBI 
+DBIC  1173/s    --   -4%   -7%  -79%  -92%
+CDBS  1216/s    4%    --   -4%  -78%  -92%
+CDBI  1262/s    8%    4%    --  -77%  -91%
+RDBO  5556/s  374%  357%  340%    --  -62%
+DBI  14815/s 1163% 1119% 1074%  167%    --
+
+# Simple: accessor 1
+       Rate  CDBI  CDBS  DBIC  RDBO  DBI 
+CDBI 3.15/s    --   -0%  -89%  -95%  -98%
+CDBS 3.16/s    0%    --  -89%  -95%  -98%
+DBIC 29.2/s  825%  824%    --  -55%  -78%
+RDBO 64.2/s 1938% 1936%  120%    --  -52%
+DBI   133/s 4118% 4114%  356%  107%    --
+
+# Complex: accessor 1
+       Rate  CDBS  CDBI  DBIC  RDBO  DBI 
+CDBS 3.15/s    --   -1%  -89%  -95%  -98%
+CDBI 3.17/s    1%    --  -89%  -95%  -98%
+DBIC 29.2/s  829%  822%    --  -55%  -78%
+RDBO 64.5/s 1950% 1936%  121%    --  -51%
+DBI   133/s 4112% 4083%  354%  105%    --
+
+# Simple: accessor 2
+        Rate  CDBI  CDBS  DBIC  RDBO  DBI 
+CDBI 0.710/s    --   -0%  -90%  -96%  -98%
+CDBS 0.711/s    0%    --  -90%  -96%  -98%
+DBIC  7.24/s  919%  918%    --  -58%  -84%
+RDBO  17.3/s 2341% 2339%  139%    --  -61%
+DBI   44.2/s 6120% 6114%  510%  155%    --
+
+# Complex: accessor 2
+        Rate  CDBI  CDBS  DBIC  RDBO  DBI 
+CDBI 0.706/s    --   -0%  -68%  -91%  -98%
+CDBS 0.709/s    0%    --  -68%  -91%  -98%
+DBIC  2.24/s  217%  215%    --  -72%  -95%
+RDBO  8.08/s 1045% 1040%  261%    --  -82%
+DBI   44.2/s 6159% 6131% 1875%  447%    --
+
+# Simple: load 1
+        Rate CDBS DBIC CDBI RDBO DBI 
+CDBS  1702/s   -- -17% -36% -76% -87%
+DBIC  2051/s  21%   -- -23% -71% -85%
+CDBI  2649/s  56%  29%   -- -63% -80%
+RDBO  7143/s 320% 248% 170%   -- -46%
+DBI  13333/s 683% 550% 403%  87%   --
+
+# Simple: load 2
+       Rate CDBS DBIC CDBI RDBO DBI 
+CDBS 1307/s   --  -4% -25% -73% -83%
+DBIC 1356/s   4%   -- -23% -72% -82%
+CDBI 1754/s  34%  29%   -- -63% -77%
+RDBO 4762/s 264% 251% 171%   -- -37%
+DBI  7547/s 477% 457% 330%  58%   --
+
+# Complex: load 2
+       Rate CDBS DBIC CDBI RDBO DBI 
+CDBS 1075/s   -- -20% -22% -75% -85%
+DBIC 1347/s  25%   --  -2% -69% -81%
+CDBI 1370/s  27%   2%   -- -68% -81%
+RDBO 4301/s 300% 219% 214%   -- -40%
+DBI  7143/s 564% 430% 421%  66%   --
+
+# Simple: load 3
+       Rate  DBIC  CDBS  CDBI  RDBO  DBI 
+DBIC  549/s    --  -40%  -53%  -78%  -93%
+CDBS  917/s   67%    --  -22%  -64%  -88%
+CDBI 1173/s  114%   28%    --  -53%  -84%
+RDBO 2516/s  358%  174%  114%    --  -67%
+DBI  7547/s 1275%  723%  543%  200%    --
+
+# Complex: load 3
+       Rate  DBIC  CDBS  CDBI  RDBO  DBI 
+DBIC  544/s    --  -33%  -43%  -77%  -93%
+CDBS  810/s   49%    --  -15%  -66%  -89%
+CDBI  957/s   76%   18%    --  -60%  -87%
+RDBO 2367/s  335%  192%  147%    --  -69%
+DBI  7547/s 1287%  832%  689%  219%    --
+
+# Simple: update 1
+       Rate DBIC CDBS CDBI RDBO DBI 
+DBIC  905/s   --  -5% -27% -74% -87%
+CDBS  955/s   5%   -- -23% -73% -86%
+CDBI 1235/s  36%  29%   -- -65% -82%
+RDBO 3509/s 288% 268% 184%   -- -49%
+DBI  6897/s 662% 622% 459%  97%   --
+
+# Simple: update 2
+       Rate DBIC CDBS CDBI RDBO DBI 
+DBIC  714/s   --  -9% -26% -74% -86%
+CDBS  787/s  10%   -- -18% -71% -84%
+CDBI  959/s  34%  22%   -- -65% -81%
+RDBO 2703/s 278% 243% 182%   -- -45%
+DBI  4938/s 591% 527% 415%  83%   --
+
+# Complex: update 2
+       Rate CDBS CDBI DBIC RDBO DBI 
+CDBS  576/s   -- -14% -14% -77% -89%
+CDBI  667/s  16%   --  -0% -73% -87%
+DBIC  669/s  16%   0%   -- -73% -87%
+RDBO 2500/s 334% 275% 274%   -- -51%
+DBI  5063/s 780% 659% 657% 103%   --
+
+# Simple: search 1
+       Rate  CDBS  CDBI  DBIC  RDBO  DBI 
+CDBS  137/s    --  -13%  -77%  -88%  -98%
+CDBI  157/s   15%    --  -74%  -86%  -97%
+DBIC  606/s  344%  286%    --  -47%  -89%
+RDBO 1136/s  731%  622%   87%    --  -79%
+DBI  5526/s 3942% 3415%  811%  387%    --
+
+# Simple: search 2
+       Rate  CDBS  CDBI  DBIC  RDBO  DBI 
+CDBS 56.0/s    --  -11%  -85%  -91%  -98%
+CDBI 63.1/s   13%    --  -83%  -89%  -98%
+DBIC  382/s  581%  505%    --  -36%  -85%
+RDBO  596/s  963%  845%   56%    --  -77%
+DBI  2610/s 4558% 4039%  584%  338%    --
+
+# Complex: search 2
+       Rate   CDBS   CDBI   DBIC   RDBO   DBI 
+CDBS 14.8/s     --    -2%   -96%   -98%   -99%
+CDBI 15.1/s     2%     --   -96%   -97%   -99%
+DBIC  378/s  2456%  2412%     --   -36%   -85%
+RDBO  594/s  3914%  3845%    57%     --   -77%
+DBI  2562/s 17208% 16914%   577%   331%     --
+
+# Simple: search with limit and offset
+       Rate  CDBS  DBIC  RDBO  DBI 
+CDBS 55.6/s    --  -85%  -91%  -97%
+DBIC  376/s  577%    --  -36%  -83%
+RDBO  587/s  956%   56%    --  -73%
+DBI  2151/s 3770%  472%  266%    --
+
+# Complex: search with limit and offset
+       Rate   CDBS   DBIC   RDBO   DBI 
+CDBS 14.8/s     --   -96%   -98%   -99%
+DBIC  375/s  2435%     --   -37%   -83%
+RDBO  593/s  3905%    58%     --   -72%
+DBI  2153/s 14452%   474%   263%     --
+
+# Making indexes...
+
+# Simple: search with 1-to-1 sub-objects
+       Rate  DBIC  CDBS  CDBI  RDBO  DBI 
+DBIC 31.2/s    --  -33%  -39%  -91%  -97%
+CDBS 46.5/s   49%    --   -9%  -86%  -96%
+CDBI 51.2/s   64%   10%    --  -84%  -95%
+RDBO  330/s  956%  610%  545%    --  -68%
+DBI  1038/s 3223% 2132% 1927%  215%    --
+
+# Complex: search with 1-to-1 sub-objects
+       Rate  CDBS  CDBI  DBIC  RDBO  DBI 
+CDBS 14.1/s    --   -2%  -56%  -96%  -99%
+CDBI 14.3/s    2%    --  -55%  -96%  -99%
+DBIC 31.7/s  125%  121%    --  -90%  -97%
+RDBO  327/s 2221% 2181%  932%    --  -69%
+DBI  1048/s 7333% 7206% 3207%  220%    --
+
+# Inserting 1-to-n records.....
+
+# Simple: search with 1-to-1 and 1-to-n sub-objects
+     s/iter  CDBS  CDBI  DBIC  RDBO  DBI 
+CDBS   3.00    --  -16%  -55%  -89%  -96%
+CDBI   2.52   19%    --  -47%  -86%  -96%
+DBIC   1.34  123%   87%    --  -75%  -92%
+RDBO  0.342  777%  636%  293%    --  -67%
+DBI   0.112 2571% 2141% 1096%  204%    --
+
+# Complex: search with 1-to-1 and 1-to-n sub-objects
+     s/iter  CDBS  CDBI  DBIC  RDBO  DBI 
+CDBS   4.03    --  -13%  -65%  -91%  -96%
+CDBI   3.51   15%    --  -60%  -90%  -95%
+DBIC   1.39  189%  152%    --  -75%  -88%
+RDBO  0.350 1049%  903%  298%    --  -54%
+DBI   0.163 2374% 2059%  756%  115%    --
+
+# Simple: iterate 1
+       Rate  CDBS  CDBI  DBIC  RDBO  DBI 
+CDBS  106/s    --  -11%  -58%  -72%  -98%
+CDBI  120/s   13%    --  -53%  -69%  -98%
+DBIC  253/s  139%  112%    --  -33%  -96%
+RDBO  380/s  259%  218%   50%    --  -94%
+DBI  6431/s 5977% 5279% 2438% 1591%    --
+
+# Complex: iterate 1
+       Rate  CDBS  CDBI  DBIC  RDBO  DBI 
+CDBS  106/s    --  -12%  -58%  -85%  -98%
+CDBI  120/s   13%    --  -53%  -83%  -98%
+DBIC  253/s  139%  112%    --  -63%  -96%
+RDBO  684/s  547%  472%  171%    --  -90%
+DBI  6559/s 6101% 5385% 2493%  858%    --
+
+# Simple: iterate 2
+       Rate  CDBS  CDBI  DBIC  RDBO  DBI 
+CDBS 48.1/s    --  -11%  -73%  -77%  -99%
+CDBI 53.8/s   12%    --  -70%  -74%  -99%
+DBIC  181/s  276%  236%    --  -14%  -96%
+RDBO  209/s  335%  289%   16%    --  -95%
+DBI  4218/s 8676% 7736% 2235% 1916%    --
+
+# Complex: iterate 2
+       Rate   CDBS   CDBI   RDBO   DBIC   DBI 
+CDBS 13.9/s     --    -3%   -91%   -92%  -100%
+CDBI 14.3/s     3%     --   -91%   -92%  -100%
+RDBO  162/s  1067%  1030%     --   -11%   -96%
+DBIC  181/s  1205%  1163%    12%     --   -96%
+DBI  4224/s 30360% 29385%  2510%  2234%     --
+
+# Simple: iterate 3
+       Rate   CDBS   CDBI   DBIC   RDBO   DBI 
+CDBS 19.8/s     --    -5%   -30%   -85%   -99%
+CDBI 20.7/s     5%     --   -27%   -84%   -99%
+DBIC 28.4/s    43%    37%     --   -78%   -99%
+RDBO  128/s   548%   519%   352%     --   -95%
+DBI  2746/s 13771% 13137%  9567%  2040%     --
+
+# Complex: iterate 3
+       Rate   CDBS   CDBI   DBIC   RDBO   DBI 
+CDBS 9.83/s     --    -3%   -65%   -91%  -100%
+CDBI 10.1/s     3%     --   -64%   -91%  -100%
+DBIC 28.3/s   188%   180%     --   -74%   -99%
+RDBO  107/s   993%   960%   279%     --   -96%
+DBI  2784/s 28228% 27372%  9725%  2492%     --
+
+# Dropping indexes...
+
+# Simple: delete
+        Rate  DBIC  CDBS  CDBI  RDBO  DBI 
+DBIC  1036/s    --   -6%  -27%  -89%  -94%
+CDBS  1099/s    6%    --  -23%  -88%  -94%
+CDBI  1423/s   37%   30%    --  -85%  -92%
+RDBO  9524/s  819%  767%  569%    --  -45%
+DBI  17391/s 1578% 1483% 1122%   83%    --
+
+# Complex: delete
+        Rate  CDBS  DBIC  CDBI  RDBO  DBI 
+CDBS   680/s    --  -11%  -15%  -93%  -96%
+DBIC   768/s   13%    --   -4%  -92%  -96%
+CDBI   803/s   18%    5%    --  -92%  -95%
+RDBO 10000/s 1370% 1202% 1145%    --  -43%
+DBI  17391/s 2457% 2165% 2065%   74%    --
+
+# Simple: insert or update
+        Rate  DBIC  CDBS  CDBI  RDBO  DBI 
+DBIC   731/s    --  -16%  -38%  -86%  -97%
+CDBS   873/s   19%    --  -26%  -83%  -96%
+CDBI  1187/s   62%   36%    --  -77%  -95%
+RDBO  5263/s  620%  503%  343%    --  -76%
+DBI  22222/s 2939% 2444% 1772%  322%    --
+
+# Complex: insert or update
+       Rate DBIC RDBO
+DBIC  515/s   -- -88%
+RDBO 4444/s 763%   --
+```
