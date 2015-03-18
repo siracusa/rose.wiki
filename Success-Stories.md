@@ -1,5 +1,3 @@
-# Success Stories #
-
 ## PhilPapers ##
 
 I've built [philpapers.org](http://philpapers.org) around Rose. PhilPapers is a comprehensive index of the modern literature in philosophy. It gets about 100,000 hits per day, so performance was a concern. Rose hasn't disappointed me on this score, especially when using it with a shared memory cache. I also found that it had more of the features I needed out-of-the-box than Class::DBI.
