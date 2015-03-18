@@ -13,7 +13,7 @@ DBIC - DBIx::Class
 RDBO - Rose::DB::Object
 ```
 
-To see how these modules fare against raw DBI, check [the results that include DBI](RDBOBenchmarksWithDBI.md).
+To see how these modules fare against raw DBI, check [the results that include DBI](RDBOBenchmarksWithDBI).
 
 ```
 % ./bench.pl --cmp Class::DBI,Class::DBI::Sweet,DBIx::Class --db mysql --iterations 4000 --cpu 10 --skip-intro
