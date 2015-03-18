@@ -1,5 +1,3 @@
-# Rose Recipes #
-
 This is a scratchpad of sorts of various common questions or use cases and how they're tackled in the rdbo mindset.
 
 # Recipes or FAQs #
