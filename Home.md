@@ -10,8 +10,8 @@ Rose is a set of Perl modules focused on web application development. The module
 
 ## Overview
 
-  * [Rose::DB::Object](RDBO) (RDBO)
-  * [Rose::HTML::Objects](RHTMLO)
+  * [Rose::DB::Object] (RDBO)
+  * [Rose::HTML::Objects]
 
 ## Support
 
@@ -31,6 +31,6 @@ Rose is a set of Perl modules focused on web application development. The module
 
 ## Miscellaneous
 
-  * [Extending Rose::DB::Object](https://github.com/siracusa/rose/blob/wiki/RDBOExtending) - a brief overview from the mailing list.
-  * [Generating Schema Graphs](https://github.com/siracusa/rose/blob/wiki/SchemaGraphs)
-  * [Success stories](https://github.com/siracusa/rose/blob/wiki/SuccessStories)
+  * [Extending Rose::DB::Object] - a brief overview from the mailing list.
+  * [Generating Schema Graphs]
+  * [Success Stories]
