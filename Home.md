@@ -10,8 +10,8 @@ Rose is a set of Perl modules focused on web application development. The module
 
 ## Overview
 
-  * [Rose::DB::Object] (RDBO)
-  * [Rose::HTML::Objects]
+  * [[Rose::DB::Object]] (RDBO)
+  * [[Rose::HTML::Objects]]
 
 ## Support
 
