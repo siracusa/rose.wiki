@@ -1,5 +1,3 @@
-# Rose::DB::Object Benchmarks #
-
 The results below are from a run on my personal system (2x2.8GHz  Xeon 5400) on April 30, 2013.
 
 (These benchmarks are very sensibly done, and I tend to use them as a way to check the performance impact of updates to DBIx::Class.  Props and thanks to Siracusa for providing them. -- Matt S Trout, DBIx::Class project founder.)
