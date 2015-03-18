@@ -1,5 +1,3 @@
-# Rose::HTML::Objects
-
 ## Overview ##
 
 [Rose::HTML::Objects](http://search.cpan.org/dist/Rose-HTML-Objects/) is a framework for creating a resuable set of form and field widgets as mutable Perl objects that can be serialized to HTML or XHTML for display purposes. On the Perl side, these objects are treated as abstract entities that can be fed input and will produce output in the form that is most convenient for the programmer. (E.g., pass a DateTime object to a date picker field to initialize it, and get a DateTime object back from the field when asking for its value).
