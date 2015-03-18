@@ -27,7 +27,7 @@ Rose is a set of Perl modules focused on web application development. The module
 
 ## Benchmarks
 
-  * Rose-DB-Object is fast. See [RDBOBenchmarks](https://github.com/siracusa/rose/blob/wiki/RDBOBenchmarks).
+  * Rose-DB-Object is fast. See [[the benchmarks|Rose::DB::Object Benchmarks]].
 
 ## Miscellaneous
 
