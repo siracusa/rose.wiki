@@ -10,7 +10,7 @@ RDBO - Rose::DB::Object
 DBI  - DBI
 ```
 
-See [RDBOBenchmarks](RDBOBenchmarks) for a comparison that does not include DBI.
+See [Rose::DB::Object Benchmarks] for a comparison that does not include DBI.
 
 ```
 % ./bench.pl --cmp all --db mysql --iterations 4000 --cpu 10 --skip-intro
