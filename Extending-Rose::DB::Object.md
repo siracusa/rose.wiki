@@ -1,4 +1,4 @@
-The [Rose::DBx::](http://search.cpan.org/search?query=Rose%3A%3ADBx&mode=all) namespace has been chosen for third-party CPAN modules that build on [Rose::DB::Object](RDBO.md).  This document describes how your own customizations to Rose::DB::Object, whether they are published to CPAN under the Rose::DBx:: namespace or are kept internal to your project or company and placed under the namespace chosen for your Rose::DB::Object-derived classes.
+The [Rose::DBx::](http://search.cpan.org/search?query=Rose%3A%3ADBx&mode=all) namespace has been chosen for third-party CPAN modules that build on [[Rose::DB::Object]].  This document describes how your own customizations to Rose::DB::Object, whether they are published to CPAN under the Rose::DBx:: namespace or are kept internal to your project or company and placed under the namespace chosen for your Rose::DB::Object-derived classes.
 
 The following explanation is from a [Rose::DB::Object mailing list](http://lists.sourceforge.net/mailman/listinfo/rose-db-object) post in 2005.  Though it pre-dates the selection of the Rose::DBx:: namespace, it is still a good overview of the possibilities for extending Rose::DB::Object.
 
