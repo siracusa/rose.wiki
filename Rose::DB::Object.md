@@ -1,5 +1,3 @@
-# Rose::DB::Object #
-
 ## Overview ##
 
 [Rose::DB::Object](http://search.cpan.org/dist/Rose-DB-Object/) is an extensible, high-performance object-relational mapper (ORM). Its distinguishing characteristics are:
