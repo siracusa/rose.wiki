@@ -1,5 +1,3 @@
-# Rose::DB::Object Benchmarks (with DBI) #
-
 The modules are abbreviated like this:
 
 ```
@@ -10,7 +8,7 @@ RDBO - Rose::DB::Object
 DBI  - DBI
 ```
 
-See [Rose::DB::Object Benchmarks] for a comparison that does not include DBI.
+See [[Rose::DB::Object Benchmarks]] for a comparison that does not include DBI.
 
 ```
 % ./bench.pl --cmp all --db mysql --iterations 4000 --cpu 10 --skip-intro
